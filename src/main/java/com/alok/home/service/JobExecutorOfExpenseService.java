@@ -1,5 +1,6 @@
 package com.alok.home.service;
 
+import com.alok.home.audit.AuditJobLauncher;
 import com.alok.home.commons.constant.BatchOf;
 import com.alok.home.commons.repository.ExpenseRepository;
 import com.alok.home.commons.repository.ProcessedFileRepository;
@@ -7,7 +8,6 @@ import com.alok.home.commons.utils.annotation.runtime.LogExecutionTime;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobParametersBuilder;
-import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 public class JobExecutorOfExpenseService {
 
     @Autowired
-    private JobLauncher jobLauncher;
+    private AuditJobLauncher jobLauncher;
 
     @Autowired
     @Qualifier("ExpenseJob")

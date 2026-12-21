@@ -1,5 +1,6 @@
 package com.alok.home.service;
 
+import com.alok.home.audit.AuditJobLauncher;
 import com.alok.home.commons.constant.BatchOf;
 import com.alok.home.commons.repository.ProcessedFileRepository;
 import com.alok.home.commons.repository.TaxRepository;
@@ -7,7 +8,6 @@ import com.alok.home.commons.utils.annotation.runtime.LogExecutionTime;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobParametersBuilder;
-import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
@@ -15,13 +15,13 @@ import org.springframework.stereotype.Service;
 @Service
 public class JobExecutorOfTaxService {
 
-    private JobLauncher jobLauncher;
+    private AuditJobLauncher jobLauncher;
     private Job taxJob;
     private TaxRepository taxRepository;
     private ProcessedFileRepository processedFileRepository;
 
     public JobExecutorOfTaxService(
-            JobLauncher jobLauncher, @Qualifier("TaxJob") Job taxJob,
+            AuditJobLauncher jobLauncher, @Qualifier("TaxJob") Job taxJob,
             TaxRepository taxRepository, ProcessedFileRepository processedFileRepository
     ) {
         this.jobLauncher = jobLauncher;

@@ -1,5 +1,6 @@
 package com.alok.home.service;
 
+import com.alok.home.audit.AuditJobLauncher;
 import com.alok.home.batch.constant.JobConstants;
 import com.alok.home.commons.constant.Bank;
 import com.alok.home.commons.constant.BatchOf;
@@ -14,7 +15,6 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.MDC;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobParametersBuilder;
-import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.batch.item.Chunk;
 import org.springframework.batch.item.ExecutionContext;
 import org.springframework.batch.item.file.FlatFileItemWriter;
@@ -36,7 +36,7 @@ public class JobExecutorOfBankService {
     private final ResourceLoader resourceLoader;
     private final String hdfcExportDir;
     private final String kotakExportDir;
-    private final JobLauncher jobLauncher;
+    private final AuditJobLauncher jobLauncher;
     private final Job missingAccountJob;
     private final Job manualAccountJob;
     private final Job citiBankJob1;
@@ -57,7 +57,7 @@ public class JobExecutorOfBankService {
 
     @Autowired
     public JobExecutorOfBankService(
-            JobLauncher jobLauncher,
+            AuditJobLauncher jobLauncher,
             ResourceLoader resourceLoader,
             @Value("${dir.path.hdfc-account-imported}")String hdfcExportDir,
             @Value("${dir.path.kotak-account-imported-v3}") String kotakExportDir,
