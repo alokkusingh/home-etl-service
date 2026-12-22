@@ -1,5 +1,9 @@
 package com.alok.home.audit;
 
+import com.alok.home.commons.audit.client.AuditEventClient;
+import com.alok.home.commons.audit.model.AuditEventCategory;
+import com.alok.home.commons.audit.model.AuditEventRequest;
+import com.alok.home.commons.audit.model.AuditOutcome;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.batch.core.BatchStatus;
@@ -51,12 +55,12 @@ public class AuditJobLauncher {
 
             auditEventClient.record(new AuditEventRequest(
                     actor,
-                    "SCHEDULED_ACTIVITY",
+                    AuditEventCategory.SCHEDULED_ACTIVITY,
                     "home-etl-service",
                     "batch.job." + jobName,
                     null,
                     null,
-                    successful ? "SUCCESS" : "FAILURE",
+                    successful ? AuditOutcome.SUCCESS : AuditOutcome.FAILURE,
                     successful ? 200 : 500
             ));
         } catch (RuntimeException exception) {

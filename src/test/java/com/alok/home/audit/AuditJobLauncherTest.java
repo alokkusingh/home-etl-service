@@ -1,5 +1,8 @@
 package com.alok.home.audit;
 
+import com.alok.home.commons.audit.client.AuditEventClient;
+import com.alok.home.commons.audit.model.AuditEventCategory;
+import com.alok.home.commons.audit.model.AuditOutcome;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,10 +51,10 @@ class AuditJobLauncherTest {
 
         verify(auditEventClient).record(argThat(event ->
                 event.actor().equals("system")
-                        && event.category().equals("SCHEDULED_ACTIVITY")
+                        && event.category() == AuditEventCategory.SCHEDULED_ACTIVITY
                         && event.source().equals("home-etl-service")
                         && event.action().equals("batch.job.Expense-ETL-Job")
-                        && event.outcome().equals("SUCCESS")
+                        && event.outcome() == AuditOutcome.SUCCESS
                         && event.statusCode() == 200
                         && event.httpMethod() == null
                         && event.requestPath() == null));
@@ -68,7 +71,7 @@ class AuditJobLauncherTest {
 
         verify(auditEventClient).record(argThat(event ->
                 event.action().equals("batch.job.Tax-ETL-Job")
-                        && event.outcome().equals("FAILURE")
+                        && event.outcome() == AuditOutcome.FAILURE
                         && event.statusCode() == 500));
     }
 
@@ -83,7 +86,7 @@ class AuditJobLauncherTest {
 
         verify(auditEventClient).record(argThat(event ->
                 event.action().equals("batch.job.Investment-ETL-Job")
-                        && event.outcome().equals("FAILURE")
+                        && event.outcome() == AuditOutcome.FAILURE
                         && event.statusCode() == 500));
     }
 
